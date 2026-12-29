@@ -1,0 +1,49 @@
+{
+  "source": "Jin, Y. et al. 'Estimating Time Discount Rates for Covid-like Diseases Vaccination from a Discrete Choice Experiment in Wuhan', JPAM. Table 2 transcribed from main.tex (Downloads/Estimating_..._JPAM_/main.tex, lines 299-327), fetched 2026-12-28.",
+  "dataset": {
+    "file": "data2 - Copy.csv",
+    "canonical_note": "Confirmed as the analysis dataset by the original script ('CODE FOR MIXED LIGHIT MODEL.R', line 110: 'you set: data <- data2_Copy'). Uses lowercase chid/alt(A,B,C) columns. dce_data_indexed_with_3_alts.csv is a different variant (1121 empty choice sets, different std scaling) and does NOT reproduce the paper.",
+    "rows": 18486,
+    "choice_sets": 6162,
+    "alternatives": 3,
+    "optout": "alt C with raw attributes zero and ASC_optout==1"
+  },
+  "reproduction_status": {
+    "conditional_logit_column": "REPRODUCED 2026-12-28: shared-coefficient fit INCLUDING ASC_optout on data2 - Copy.csv matches all 5 published attribute coefficients to 3 decimals (WaitTime -0.1307 vs -0.131; Efficacy +0.1528/+0.153; SideEffects -0.0421/-0.042; Cash +0.3266/+0.327; Origin +0.2443/+0.244). Note the published CL column omits the ASC row ('---') but the fit clearly contains it.",
+    "loglikelihood_scale_puzzle": "Our LL (-6101.8) is exactly ~4x the published (-1523.4). 6162 sets / 4 = 1540.5: published LLs may come from a quarter-sample run or a per-alternative normalization. OWNER DECISION REQUIRED before asserting LL in CI.",
+    "multinomial_logit_column": "NOT reproduced (SideEffects -0.042 here vs -0.082 published; ASC -0.214 vs -0.542). Likely a different data variant or spec than the script in Downloads; parked until owner clarifies.",
+    "mixed_logit_column": "deferred to v0.2 (xlogit MixedLogit, R=400 normal draws, panel by RespondentID)."
+  },
+  "design_columns": {
+    "y": "Choice",
+    "choice_id": "chid",
+    "alt_id": "alt",
+    "shared_vars": ["WaitTime_std", "VaccineEfficacy_std", "SideEffects_std", "CashIncentives_std", "VaccineOrigin"],
+    "asc": "ASC_optout"
+  },
+  "models": {
+    "conditional_logit": {
+      "coefficients": {"WaitTime_std": -0.131, "VaccineEfficacy_std": 0.153, "SideEffects_std": -0.042, "CashIncentives_std": 0.327, "VaccineOrigin": 0.244},
+      "std_errors": {"WaitTime_std": 0.019, "VaccineEfficacy_std": 0.036, "SideEffects_std": 0.027, "CashIncentives_std": 0.018, "VaccineOrigin": 0.055},
+      "loglikelihood": -1523.4,
+      "observations": 18486
+    },
+    "multinomial_logit": {
+      "coefficients": {"WaitTime_std": -0.125, "VaccineEfficacy_std": 0.163, "SideEffects_std": -0.082, "CashIncentives_std": 0.313, "VaccineOrigin": 0.250, "ASC_optout": -0.542},
+      "std_errors": {"WaitTime_std": 0.020, "VaccineEfficacy_std": 0.037, "SideEffects_std": 0.030, "CashIncentives_std": 0.019, "VaccineOrigin": 0.056, "ASC_optout": 0.081},
+      "loglikelihood": -1512.7,
+      "observations": 18486
+    },
+    "mixed_logit": {
+      "coefficients": {"WaitTime_std": -0.353, "VaccineEfficacy_std": 0.218, "SideEffects_std": 0.008, "CashIncentives_std": 0.431, "VaccineOrigin": 0.310, "ASC_optout": -0.622},
+      "std_errors": {"WaitTime_std": 0.027, "VaccineEfficacy_std": 0.041, "SideEffects_std": 0.031, "CashIncentives_std": 0.025, "VaccineOrigin": 0.064, "ASC_optout": 0.095},
+      "loglikelihood": -1475.9,
+      "observations": 18486,
+      "note": "estimation software/draws for the published fit not recorded in main.tex; golden check deferred (v0.2)"
+    }
+  },
+  "discrepancies_flagged": [
+    "main.tex Figure 2 text reports hyperbolic k=0.225 / exponential delta=0.16, but discounting_by_group.csv (Overall row) has k_hat=0.274 / delta_hat=0.195. Owner must decide which is canonical before the discounting step becomes a golden test.",
+    "Published SE basis (clustered vs iid) not stated in tex notes; coefficient tolerance widened, SE check skipped in v0.1."
+  ]
+}

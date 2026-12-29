@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+src/dceflow/_local/
+# never commit raw human-subject survey exports; see tests/golden/README.md
+*.dta
+CLD_Vaccination_DCE_Design*
+dce_data*
+.venv/
